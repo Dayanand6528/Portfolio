@@ -11,9 +11,19 @@
     --bg2: #0d1220;
 
     --panel: rgba(16, 22, 36, 0.76);
+    --nav-bg: rgba(7, 10, 18, 0.72);
+    --surface: #0c1220;
+    --surface-alt: rgba(255, 255, 255, 0.04);
+    --surface-strong: #101827;
 
     --text: #eef3ff;
     --muted: #9aa7bd;
+    --soft-text: #d8e1f0;
+    --badge-text: #cbd5e1;
+    --label-text: #b9c5d8;
+    --contact-link-text: #dbeafe;
+    --input-bg: #080e1a;
+    --chip-bg: rgba(255, 255, 255, 0.025);
 
     --line: rgba(255, 255, 255, 0.10);
 
@@ -24,6 +34,31 @@
 
     --shadow:
         0 25px 80px rgba(0, 0, 0, 0.34);
+    --btn-text: #071018; /* button foreground for primary buttons (dark theme default) */
+    --input-bg: #080e1a;
+}
+
+:root[data-theme="light"] {
+    --bg: #edf4ff;
+    --bg2: #dfeaff;
+    --panel: rgba(255, 255, 255, 0.8);
+    --nav-bg: rgba(255, 255, 255, 0.72);
+    --surface: #ebf3ff;
+    --surface-alt: rgba(15, 23, 42, 0.04);
+    --surface-strong: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --soft-text: #334155;
+    --badge-text: #334155;
+    --label-text: #475569;
+    --contact-link-text: #0f172a;
+    --input-bg: #f8fbff;
+    --chip-bg: rgba(15, 23, 42, 0.04);
+    --line: rgba(15, 23, 42, 0.12);
+    --accent: #0ea5e9;
+    --accent2: #6366f1;
+    --good: #0f9f6e;
+    --shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
 }
 
 
@@ -159,10 +194,10 @@ button {
 
     z-index: 100;
 
-    overflow: hidden;
+    overflow: visible;
 
     background:
-        rgba(7, 10, 18, 0.72);
+        var(--nav-bg);
 
     backdrop-filter: blur(18px);
 
@@ -342,10 +377,17 @@ button {
 }
 
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle,
 .menu {
     display: none;
 
-    background: none;
+    background: rgba(255, 255, 255, 0.02);
 
     border:
         1px solid var(--line);
@@ -359,6 +401,59 @@ button {
     min-height: 44px;
 
     cursor: pointer;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    font-size: 16px;
+}
+
+.menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    padding: 9px 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.menu:hover {
+    border-color: rgba(103, 232, 249, 0.7);
+}
+
+.menu-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 18px;
+    height: 14px;
+}
+
+.menu-lines span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu.open .menu-lines span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu.open .menu-lines span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu.open .menu-lines span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 
@@ -473,7 +568,7 @@ h1 {
         1px solid var(--line);
 
     background:
-        rgba(255, 255, 255, 0.04);
+        var(--surface-alt);
 
     padding:
         7px 10px;
@@ -482,7 +577,7 @@ h1 {
         999px;
 
     color:
-        #cbd5e1;
+        var(--badge-text);
 }
 
 
@@ -546,7 +641,7 @@ h1 {
         );
 
     color:
-        #071018;
+        var(--btn-text);
 
     border:
         0;
@@ -646,7 +741,7 @@ h1 {
         50%;
 
     background:
-        #64748b;
+        var(--muted);
 }
 
 
@@ -655,7 +750,7 @@ h1 {
         13px/2 "Space Mono";
 
     color:
-        #b8c4d9;
+        var(--soft-text);
 
     overflow-x:
         auto;
@@ -670,7 +765,7 @@ h1 {
 
 .code .purple {
     color:
-        #c4b5fd;
+        var(--accent2);
 }
 
 
@@ -714,7 +809,7 @@ h1 {
         center;
 
     background:
-        #101827;
+        var(--surface-strong);
 
     border:
         1px solid var(--accent);
@@ -779,13 +874,13 @@ h1 {
         11px "Space Mono";
 
     color:
-        #dbeafe;
+        var(--contact-link-text);
 
     border:
         1px solid var(--line);
 
     background:
-        #0b1120;
+        var(--surface);
 
     padding:
         5px 8px;
@@ -1010,7 +1105,7 @@ section {
 
 .fact {
     background:
-        #0c1220;
+        var(--surface-strong);
 
     padding:
         22px;
@@ -1096,10 +1191,10 @@ section {
         8px;
 
     color:
-        #d8e1f0;
+        var(--soft-text);
 
     background:
-        rgba(255, 255, 255, 0.025);
+        var(--chip-bg);
 
     font:
         12px "Space Mono";
@@ -1119,6 +1214,37 @@ section {
 
 
 /* ================= PROJECTS ================= */
+
+.project-toolbar {
+    margin-bottom: 20px;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font: 600 12px "Space Mono";
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: var(--text);
+    border-color: rgba(103, 232, 249, 0.7);
+    box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.2);
+    background: rgba(103, 232, 249, 0.08);
+}
 
 .projects {
     display:
@@ -1141,6 +1267,11 @@ section {
 
     overflow:
         hidden;
+    display: none;
+}
+
+.project.visible {
+    display: block;
 }
 
 
@@ -1344,6 +1475,111 @@ section {
 
 /* ================= CONTACT ================= */
 
+.github-card {
+    padding: 28px;
+}
+
+.github-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.github-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.github-meta {
+    min-width: 0;
+}
+
+.github-meta h3 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.04em;
+}
+
+.github-meta p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.github-meta a {
+    color: var(--accent);
+    text-decoration: none;
+    font: 12px "Space Mono";
+}
+
+.github-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.github-stat {
+    padding: 16px 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.github-stat strong {
+    display: block;
+    font-size: 26px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.github-stat span {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.github-repos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.github-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(103, 232, 249, 0.06);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.github-cta:hover {
+    transform: translateY(-2px);
+    border-color: rgba(103, 232, 249, 0.5);
+}
+
+.github-loading {
+    color: var(--muted);
+    font: 12px "Space Mono";
+    padding: 12px 0;
+}
+
 .contact {
     display:
         grid;
@@ -1415,7 +1651,7 @@ section {
         none;
 
     color:
-        #dbeafe;
+        var(--contact-link-text);
 
     font-size:
         13px;
@@ -1457,7 +1693,7 @@ label {
         11px "Space Mono";
 
     color:
-        #b9c5d8;
+        var(--label-text);
 
     text-transform:
         uppercase;
@@ -1473,7 +1709,7 @@ textarea {
         7px;
 
     background:
-        #080e1a;
+        var(--input-bg);
 
     color:
         var(--text);
@@ -1898,13 +2134,17 @@ footer > * {
             1fr;
     }
 
+    .github-stats,
+    .github-repos {
+        grid-template-columns: 1fr 1fr;
+    }
 
     .nav-links {
         display:
             none;
     }
 
-
+    .theme-toggle,
     .menu {
         display:
             grid;
@@ -1928,13 +2168,13 @@ footer > * {
             20px;
 
         top:
-            64px;
+            calc(100% + 8px);
 
         padding:
             16px;
 
         background:
-            #0b1120;
+            rgba(11, 17, 32, 0.98);
 
         border:
             1px solid var(--line);
@@ -1956,6 +2196,10 @@ footer > * {
 
         -webkit-overflow-scrolling:
             touch;
+
+        box-shadow:
+            0 18px 42px rgba(2, 6, 23, 0.35);
+        z-index: 50;
     }
 
 
@@ -1964,6 +2208,15 @@ footer > * {
             100%;
     }
 
+    .github-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .github-stats,
+    .github-repos {
+        grid-template-columns: 1fr;
+    }
 
     .section-head {
         align-items:
